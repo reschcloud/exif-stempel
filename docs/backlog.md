@@ -5,10 +5,12 @@ go into an ADR.
 
 ## Next
 
-- [ ] **First release v1.0.0.** The repository has no remote yet. Add `origin`, run
+- [ ] **First release v1.0.0.** `reschcloud/exif-stempel` does not exist yet and `gh` is
+  not signed in on this machine. Create the repository, add `origin`, push `main`, run
   `./scripts/github-settings.sh` (Dependabot alerts, security updates, secret scanning,
-  push protection) and create `docs/release-notes/v1.0.0.md`; until the first release
-  exists, the update check gets a 404 and stays silent.
+  push protection), then `./scripts/release.sh 1.0.0`. The release notes are ready in
+  `docs/release-notes/v1.0.0.md`; until the release exists, the update check gets a 404 and
+  stays silent.
 - [ ] **Decide on a hosting URL.** The README documents download and local open only. If
   the app is also hosted (e.g. `exif-stempel.resch.cloud`), add the URL to the Quickstart
   and to the link in the update hint.
