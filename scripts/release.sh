@@ -49,7 +49,9 @@ case "$answer" in [yY]*) ;; *) echo "aborted"; exit 1 ;; esac
 set_version "$version"
 # shellcheck disable=SC2086  # VERSION_FILES is a list
 git add $VERSION_FILES "$notes"
-git commit -m "Release $tag"
+if ! git diff --cached --quiet; then
+  git commit -m "Release $tag"
+fi
 if [ "$ANNOTATED_TAG" = yes ]; then git tag -a "$tag" -m "Release $tag"; else git tag "$tag"; fi
 git push origin main "$tag"
 printf '\nPushed %s. The release workflow builds and publishes it:\n' "$tag"
