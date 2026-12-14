@@ -21,6 +21,7 @@ awk '/^<script>$/{on=1;next} on&&/^<\/script>$/{on=0} on' index.html >"$tmp/app.
 if command -v node >/dev/null 2>&1; then
   node --check "$tmp/app.js" || bad 'the app script does not parse'
   node scripts/check-i18n.js || bad 'the language dictionaries are incomplete'
+  node scripts/mdi-icons.js || bad 'the inline MDI sprite is out of date'
 else
   echo 'verify: node not found, skipping the JavaScript and i18n checks' >&2
 fi

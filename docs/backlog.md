@@ -41,6 +41,10 @@ go into an ADR.
 - [ ] **Older saved language and theme values.** The early theme script and the app read
   the values as JSON, like `writePref` writes them. If a future format changes, ignore
   invalid values without breaking the first paint.
+- [ ] **Settings as a closed sheet on phones.** The settings panel is always visible (on
+  phones after the drop area). If the calm-main-view rule is more important than direct
+  access, wrap it in a collapsible "Einstellungen" section that is closed by default on
+  phones and open on desktop (ADR 0005 deviation).
 - [ ] **Screenshot maintenance.** `docs/screenshots/main.png` uses a synthetic example
   photo and the current UI; refresh it when the layout changes.
 

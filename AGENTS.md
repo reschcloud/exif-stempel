@@ -37,6 +37,9 @@ python3 -m http.server 8000   # then open http://127.0.0.1:8000
 # first browser-test run only: install Chromium for Playwright
 npx playwright install --with-deps chromium
 
+# icons: after adding one to scripts/mdi-icons.js
+node scripts/mdi-icons.js --write
+
 # release (see "Release")
 ./scripts/release.sh X.Y.Z
 
@@ -49,8 +52,9 @@ npx playwright install --with-deps chromium
 
 `index.html` is the whole app and the only release artifact.
 
-- `<head>`: design tokens as CSS custom properties, light/dark via `prefers-color-scheme`
-  and `data-theme`, all CSS inline.
+- `<head>`: the shared design tokens from DESIGN.md as CSS custom properties, one 15 px
+  system-font text size, light/dark via `data-theme` (resolved by the head script), all
+  CSS inline. The MDI sprite (`scripts/mdi-icons.js`) sits at the start of `<body>`.
 - Two embedded vendor bundles in their own `<script>` blocks: exifr (reads EXIF from the
   selected file) and JSZip (packs the exports). Keep their license comments.
 - The app script at the end: `I18N` (German and English dictionaries), settings
@@ -89,6 +93,10 @@ npx playwright install --with-deps chromium
   same commit, use `t('key')` in the code, and mark static DOM text with `data-i18n`.
   `scripts/check-i18n.js` (run by `verify.sh`) fails on keys that exist in only one
   language or are empty. Field labels are derived from `field.<k>`.
+- **Icons come from the pinned MDI set.** Add the icon with its MDI name and path to
+  `scripts/mdi-icons.js`, run `node scripts/mdi-icons.js --write`, and keep
+  `THIRD_PARTY_NOTICES.md` current. `verify.sh` fails when the inline sprite is out of
+  date. No icon font, no CDN, no emoji.
 
 ## Tests
 
@@ -99,7 +107,7 @@ npx playwright install --with-deps chromium
   The fixture `tests/fixtures/sample.jpg` is generated synthetic example data with EXIF.
 - `./scripts/verify.sh` checks that `index.html` exists, the app script parses
   (`node --check`), `APP_VERSION` has the release format, both dictionaries have the same
-  keys, and no external resource is referenced.
+  keys, the MDI sprite is current, and no external resource is referenced.
 - CI additionally runs `reuse lint`, `shellcheck` on the shell scripts and gitleaks over
   the whole history.
 
@@ -136,8 +144,9 @@ ADRs live in [`docs/adr/`](docs/adr/README.md), template `docs/adr/template.md`.
 <!-- REUSE-IgnoreEnd -->
 - New shipped third-party code (vendored library, font, data set) goes into
   `THIRD_PARTY_NOTICES.md` with version, license and location of the license text.
-- UI follows the shared design principles (ADR 0005); new colors need a token for both
-  themes.
+- UI follows the shared design principles (ADR 0005): one 15 px text size, system font,
+  blue accent, flat surfaces, 40/44 px controls. New colours need a token for both themes;
+  new icons go through `scripts/mdi-icons.js`.
 - The browser loads nothing from third parties; the server fetches only what it needs and
   sends nothing that identifies the installation.
 - Never commit `.env` or other secrets (API keys, tokens, passwords, private keys,

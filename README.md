@@ -38,6 +38,8 @@ auf die vorige Version jederzeit möglich ([Update im Detail](#update-im-detail)
 - **Vier Darstellungen**: Leiste über dem Bild, Schrift mit Schatten, Rand unter dem Bild
   und Datumsstempel; Position, Ausrichtung, Schriftgröße und -farbe einstellbar.
 - **Mehrere Fotos auf einmal**: Vorschau je Foto, Export einzeln oder als ZIP.
+- **Deutsch und Englisch, hell oder dunkel**: die Darstellung folgt dem Browser oder lässt
+  sich in den Einstellungen festlegen.
 - **Alles lokal**: Lesen, Zeichnen und Exportieren passieren im Browser; es gibt keinen
   Upload und keine Serverkomponente.
 

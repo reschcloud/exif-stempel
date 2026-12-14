@@ -23,10 +23,10 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Michael Resch"
 SPDX-License-Identifier = "EUPL-1.2"
 
-# The two vendor bundles embedded in index.html stay under their own MIT license;
-# see THIRD_PARTY_NOTICES.md. The rest of the file is EUPL-1.2 (header in the file).
+# The two vendor bundles embedded in index.html stay under MIT and the inline MDI icons
+# under Apache-2.0; see THIRD_PARTY_NOTICES.md. The rest of the file is EUPL-1.2 (header).
 [[annotations]]
 path = "index.html"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "exifr contributors, JSZip contributors, pako contributors"
-SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "exifr contributors, JSZip contributors, pako contributors, Pictogrammers"
+SPDX-License-Identifier = "MIT AND Apache-2.0"

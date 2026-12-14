@@ -67,7 +67,8 @@ test('switches language and theme and persists both', async ({ page }) => {
   await expect(page.locator('#theme')).toHaveValue('dark');
 
   await page.selectOption('#theme', 'auto');
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+  await expect(page.locator('#theme')).toHaveValue('auto');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
 });
 
 test('re-renders values when the language changes', async ({ page }) => {
