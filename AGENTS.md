@@ -145,8 +145,8 @@ ADRs live in [`docs/adr/`](docs/adr/README.md), template `docs/adr/template.md`.
 - New shipped third-party code (vendored library, font, data set) goes into
   `THIRD_PARTY_NOTICES.md` with version, license and location of the license text.
 - UI follows the shared design principles (ADR 0005): one 15 px text size, system font,
-  blue accent, flat surfaces, 40/44 px controls. New colours need a token for both themes;
-  new icons go through `scripts/mdi-icons.js`.
+  warm Filmlog palette (amber accent, paper cards), flat surfaces, 40/44 px controls. New
+  colours need a token for both themes; new icons go through `scripts/mdi-icons.js`.
 - The browser loads nothing from third parties; the server fetches only what it needs and
   sends nothing that identifies the installation.
 - Never commit `.env` or other secrets (API keys, tokens, passwords, private keys,

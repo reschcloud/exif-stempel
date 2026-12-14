@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#17130f">
 <title>EXIF-Stempel</title>
 <script>/* Resolve Auto/Light/Dark before the first paint (design principles, section 4). */
 (function(){
@@ -21,7 +21,7 @@
     document.documentElement.setAttribute('data-theme',mode);
     document.documentElement.style.colorScheme=mode;
     var meta=document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content',mode==='dark'?'#111214':'#eceef1');
+    if(meta) meta.setAttribute('content',mode==='dark'?'#17130f':'#f3eee4');
   }catch(e){}
 })();
 </script>
@@ -57,51 +57,84 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   --ease:cubic-bezier(.2,.8,.2,1);
   --dur:160ms;
 
-  --ok:#34c759;
-  --warn:#ff8a00;
-  --err:#e82127;
-  --idle:#8e8e93;
-  --ok-soft:rgba(52,199,89,.16);
-  --warn-soft:rgba(255,138,0,.16);
-  --err-soft:rgba(232,33,39,.15);
+  --ok:#2f7d4a;
+  --warn:#c68a2e;
+  --err:#c25a3f;
+  --idle:#8a8070;
+  --ok-soft:rgba(47,125,74,.16);
+  --warn-soft:rgba(224,122,63,.16);
+  --err-soft:rgba(194,90,63,.15);
 }
 
 :root,:root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#111214;
-  --surface:#1b1c1f;
-  --surface-2:#26272b;
-  --surface-3:#323338;
-  --text:#f2f2f2;
-  --muted:#9a9ca1;
-  --line:rgba(255,255,255,.08);
-  --accent:#4d7cf5;
-  --accent-hover:#7aa0fa;
-  --accent-strong:#2f5fce;
-  --accent-strong-hover:#264fae;
-  --on-accent:#ffffff;
-  --ok-text:#4cd964;
-  --warn-text:#ffb454;
-  --err-text:#ff8a8a;
+  --bg:#17130f;
+  --surface:#f1ece2;
+  --surface-2:#e3dacb;
+  --surface-3:#d6c9b6;
+  --page-soft:#211b15;
+  --page-soft-2:#2a241d;
+  --text:#f1ece2;
+  --muted:#c9bfae;
+  --line:rgba(241,236,226,.14);
+  --card-text:#1a1611;
+  --card-muted:#5c5346;
+  --card-err:#8f3b28;
+  --card-link:#9a4f22;
+  --card-link-hover:#7c3a16;
+  --link:#f0a06e;
+  --link-hover:#ffb98a;
+  --accent:#e07a3f;
+  --accent-hover:#f0a06e;
+  --accent-strong:#9a4f22;
+  --accent-strong-hover:#7c3a16;
+  --on-accent:#1a1611;
+  --ok-text:#7cc79b;
+  --warn-text:#e0aa55;
+  --err-text:#f09575;
 }
 
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#eceef1;
-  --surface:#ffffff;
-  --surface-2:#eef0f3;
-  --surface-3:#e1e4e8;
-  --text:#171a20;
-  --muted:#5c5e62;
-  --line:rgba(0,0,0,.10);
-  --accent:#3e6ae1;
-  --accent-hover:#3259c4;
-  --accent-strong:#2f57c0;
-  --accent-strong-hover:#264fae;
-  --on-accent:#ffffff;
-  --ok-text:#1f7a3a;
-  --warn-text:#9a5b00;
-  --err-text:#b42318;
+  --bg:#f3eee4;
+  --surface:#fffdf8;
+  --surface-2:#e8dfd0;
+  --surface-3:#d8cab6;
+  --page-soft:#fffdf8;
+  --page-soft-2:#e8dfd0;
+  --text:#1a1611;
+  --muted:#6b6155;
+  --line:rgba(26,22,17,.12);
+  --card-text:#1a1611;
+  --card-muted:#6b6155;
+  --card-err:#7c2a1e;
+  --card-link:#8f3f1d;
+  --card-link-hover:#6f2f14;
+  --link:#8f3f1d;
+  --link-hover:#6f2f14;
+  --accent:#d96f3a;
+  --accent-hover:#e08a5a;
+  --accent-strong:#8f3f1d;
+  --accent-strong-hover:#6f2f14;
+  --on-accent:#1a1611;
+  --ok-text:#2b6b42;
+  --warn-text:#8f3f1d;
+  --err-text:#7c2a1e;
+}
+
+/* Filmlog palette: the page is warm brown/cream, cards are paper in both themes.
+   Components on paper switch text, controls and links to the ink palette. */
+aside,.card,.drop,.update-hint{
+  color:var(--card-text);
+  color-scheme:light;
+  --text:var(--card-text);
+  --muted:var(--card-muted);
+  --err-text:var(--card-err);
+  --link:var(--card-link);
+  --link-hover:var(--card-link-hover);
+  --idle:var(--card-muted);
+  --btn-bg:var(--surface-2);
+  --btn-bg-hover:var(--surface-3);
 }
 
 /* ------------------------------------------------------------------ Base */
@@ -122,8 +155,8 @@ h1,h2,h3,legend{font-size:var(--fs);font-weight:var(--fw);margin:0}
 p{margin:0}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--accent);text-underline-offset:2px}
-@media (hover:hover){a:hover{color:var(--accent-hover)}}
+a{color:var(--link);text-underline-offset:2px}
+@media (hover:hover){a:hover{color:var(--link-hover)}}
 code{font-family:var(--mono);background:var(--surface-2);border-radius:6px;padding:0 .3em}
 .hidden{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -143,7 +176,7 @@ header{
   gap:4px;
 }
 h1{letter-spacing:0}
-h1 span{color:var(--accent)}
+h1 span{color:var(--link)}
 header p{color:var(--muted);max-width:70ch}
 
 /* ------------------------------------------------------------------ Layout */
@@ -191,8 +224,15 @@ input[type="range"]{
   min-height:var(--ctl-h);
   padding:0;
   background:transparent;
+  appearance:none;
+  -webkit-appearance:none;
   accent-color:var(--accent);
 }
+input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--surface-3)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:50%;background:var(--accent)}
+input[type="range"]::-moz-range-track{height:6px;border-radius:999px;background:var(--surface-3)}
+input[type="range"]::-moz-range-progress{height:6px;border-radius:999px;background:var(--accent)}
+input[type="range"]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--accent)}
 input[type="checkbox"]{
   width:18px;
   height:18px;
@@ -246,19 +286,19 @@ input[type="file"]{display:none}
   padding:0 14px;
   border:0;
   border-radius:var(--radius-ctl);
-  background:var(--surface-2);
+  background:var(--btn-bg,var(--page-soft));
   color:var(--text);
   font-weight:500;
   white-space:nowrap;
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
 }
-@media (hover:hover){.btn:hover{background:var(--surface-3)}}
-.btn:active{background:var(--surface-3)}
+@media (hover:hover){.btn:hover{background:var(--btn-bg-hover,var(--page-soft-2))}}
+.btn:active{background:var(--btn-bg-hover,var(--page-soft-2))}
 .btn.primary{background:var(--accent);color:var(--on-accent);font-weight:var(--fw)}
 @media (hover:hover){.btn.primary:hover{background:var(--accent-hover);color:var(--on-accent)}}
 .btn.primary:active{background:var(--accent-strong)}
 .btn.ghost{background:transparent;color:var(--muted)}
-@media (hover:hover){.btn.ghost:hover{background:var(--surface-2);color:var(--text)}}
+@media (hover:hover){.btn.ghost:hover{background:var(--btn-bg,var(--page-soft));color:var(--text)}}
 .btn:disabled{opacity:.4;cursor:default}
 
 .icon-btn{
@@ -274,8 +314,8 @@ input[type="file"]{display:none}
   background:transparent;
   color:var(--muted);
 }
-@media (hover:hover){.icon-btn:hover{background:var(--surface-2);color:var(--text)}}
-.icon-btn:active{background:var(--surface-3)}
+@media (hover:hover){.icon-btn:hover{background:var(--btn-bg,var(--surface-2));color:var(--text)}}
+.icon-btn:active{background:var(--btn-bg-hover,var(--surface-3))}
 
 /* ------------------------------------------------------------------ Drop area */
 .drop{
@@ -410,8 +450,8 @@ input[type="file"]{display:none}
   max-width:min(90vw,480px);
   padding:10px 16px;
   border-radius:var(--radius-ctl);
-  background:var(--surface-3);
-  color:var(--text);
+  background:var(--surface);
+  color:var(--card-text);
   opacity:0;
   pointer-events:none;
   transition:opacity var(--dur) var(--ease);
@@ -1025,7 +1065,7 @@ function applyTheme(pref){
   document.documentElement.setAttribute('data-theme', mode);
   document.documentElement.style.colorScheme=mode;
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', mode==='dark'?'#111214':'#eceef1');
+  if(meta) meta.setAttribute('content', mode==='dark'?'#17130f':'#f3eee4');
 }
 langSel.addEventListener('change',()=>{ writePref(LANG_KEY, langSel.value); applyLanguage(langSel.value); });
 themeSel.addEventListener('change',()=>{ writePref(THEME_KEY, themeSel.value); applyTheme(themeSel.value); });
@@ -1315,7 +1355,7 @@ document.addEventListener('keydown', e=>{
 });
 
 /* ---------- Version and update check (project standard, section 4) ---------- */
-const APP_VERSION = '1.0.0';  // scripts/release.sh keeps this in sync with the tag
+const APP_VERSION = '1.0.1';  // scripts/release.sh keeps this in sync with the tag
 const REPO_SLUG = 'reschcloud/exif-stempel';
 const UPDATE_KEY = 'exif-stempel.update';
 const UPDATE_DISMISSED = 'exif-stempel.update.dismissed';

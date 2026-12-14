@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shows the installed version and follows the browser language', async ({ page }) => {
-  await expect(page.locator('#appVersion')).toHaveText('1.0.0');
+  await expect(page.locator('#appVersion')).toHaveText('1.0.1');
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.locator('legend').first()).toHaveText('Angaben im Bild');
   await expect(page.getByRole('combobox', { name: 'Stil' })).toHaveCount(1);
