@@ -1,0 +1,20 @@
+# Secrets and local configuration – never commit (AGENTS.md, "Conventions").
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and backups – may contain personal data.
+data/
+backups/
+
+# Release output and tooling of tests that may be added later.
+dist/
+node_modules/
+
+# Editor and OS files.
+.DS_Store
+*.swp

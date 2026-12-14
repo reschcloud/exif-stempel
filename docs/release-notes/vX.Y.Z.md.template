@@ -1,0 +1,27 @@
+# EXIF-Stempel X.Y.Z
+
+{{ONE_SENTENCE_SUMMARY_FROM_THE_USERS_POINT_OF_VIEW}}
+
+## New
+
+- {{WHAT_USERS_CAN_DO_NOW}}
+
+## Changed
+
+- {{WHAT_BEHAVES_DIFFERENTLY}}
+
+## Fixed
+
+- {{WHAT_WAS_BROKEN}}
+
+## Upgrade notes
+
+None.
+
+<!--
+Mandatory section; ./scripts/release.sh shows it before tagging and the update hint links
+to this file. Write "None." or list what users must know or do, for example:
+- Saved settings keep their meaning, but the layout of the export changed.
+- A browser feature is now required (name the minimum version).
+- Old `index.html` files cannot read the new settings and fall back to defaults.
+-->

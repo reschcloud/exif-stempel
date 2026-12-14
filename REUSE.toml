@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Michael Resch
+# SPDX-License-Identifier: EUPL-1.2
+#
+# Licensing for files that cannot carry an SPDX header. Checked by `reuse lint` in CI.
+# Third-party files keep their own license: add a separate [[annotations]] block for them.
+version = 1
+
+[[annotations]]
+path = [
+  "**/*.md",
+  "docs/release-notes/*.template",
+  "docs/screenshots/**",
+  "**/*.json",
+  "**/*.png",
+  "**/*.svg",
+  "**/*.webp",
+  ".github/**",
+  ".gitignore",
+  ".editorconfig",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Michael Resch"
+SPDX-License-Identifier = "EUPL-1.2"
+
+# The two vendor bundles embedded in index.html stay under their own MIT license;
+# see THIRD_PARTY_NOTICES.md. The rest of the file is EUPL-1.2 (header in the file).
+[[annotations]]
+path = "index.html"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "exifr contributors, JSZip contributors, pako contributors"
+SPDX-License-Identifier = "MIT"

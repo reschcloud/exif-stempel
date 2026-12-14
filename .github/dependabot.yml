@@ -1,0 +1,11 @@
+# Weekly updates for the GitHub Actions used by the workflows. The app itself has no
+# package manager; the two vendored libraries are updated by hand (see AGENTS.md).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: { interval: "weekly", day: "monday" }
+    groups:
+      actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
