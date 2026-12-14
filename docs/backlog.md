@@ -5,23 +5,7 @@ go into an ADR.
 
 ## Next
 
-- [ ] **English UI and language switch.** STANDARD.md section 9 and DESIGN.md section 8
-  ask for German and English with the browser language as default. All strings in
-  `index.html` are currently German; add two dictionaries, a setting, and set
-  `document.documentElement.lang` accordingly. Record the result in ADR 0005 (remove the
-  deviation).
-- [ ] **Theme switch Auto / Light / Dark.** DESIGN.md section 4 asks for the three options
-  and `localStorage["exif-stempel.theme"]`, applied as `data-theme` before the first
-  paint. The CSS already understands `data-theme`; only the setting and the early script
-  are missing (ADR 0005 deviation).
-- [ ] **Code comments in English.** STANDARD.md section 9 asks for English code comments;
-  the comments in `index.html` and the UI-facing strings are German. Translate the code
-  comments (not the UI) in one pass.
-- [ ] **Automated tests.** CI currently runs `scripts/verify.sh` (syntax, no external
-  resources, version format) plus `reuse lint`, `shellcheck` and gitleaks. There is no test
-  for `FIELDS` formatting, `render()` output or the ZIP export. Add a browser test
-  (Playwright) with a small fixture JPEG before the next feature change.
-- [ ] **Repository on GitHub and first release.** Add the `origin` remote, run
+- [ ] **First release v1.0.0.** The repository has no remote yet. Add `origin`, run
   `./scripts/github-settings.sh` (Dependabot alerts, security updates, secret scanning,
   push protection) and create `docs/release-notes/v1.0.0.md`; until the first release
   exists, the update check gets a 404 and stays silent.
@@ -32,10 +16,6 @@ go into an ADR.
   artifact preview. It is guarded and falls back to an anchor download, but it is dead
   code outside that environment. Remove it or move it behind an explicit feature check and
   document why it stays.
-- [ ] **Accessible names for form controls.** The visible captions are `<span>`/`<legend>`
-  text, not `<label for>`; the accessibility snapshot shows the `select` elements with an
-  empty name. Use `<label for=…>` or `aria-label` for `#style`, `#sep` and the segmented
-  buttons.
 - [ ] **Favicon.** Opening the app logs a 404 for `/favicon.ico`. Add an inline SVG
   favicon (`<link rel="icon" href="data:image/svg+xml,…">`) or document that it is
   intentional.
@@ -53,11 +33,14 @@ go into an ADR.
   iOS.
 - [ ] **Update check details.** GitHub's API is third-party and CORS/rate-limit dependent
   (documented in ADR 0004). Consider a cache-busting retry once per day and a clearer
-  offline message only for the manual "Jetzt prüfen" action.
+  offline message only for the manual "Jetzt prüfen"/"Check now" action.
 - [ ] **Local settings versioning.** `localStorage["exif-stempel-v1"]` has no migration;
   when a setting changes shape, decide how old values are discarded safely.
-- [ ] **Screenshot maintenance.** `docs/screenshots/main.png` was made with a synthetic
-  example photo; refresh it when the layout changes.
+- [ ] **Older saved language and theme values.** The early theme script and the app read
+  the values as JSON, like `writePref` writes them. If a future format changes, ignore
+  invalid values without breaking the first paint.
+- [ ] **Screenshot maintenance.** `docs/screenshots/main.png` uses a synthetic example
+  photo and the current UI; refresh it when the layout changes.
 
 ## Ideas, not decided
 

@@ -11,9 +11,11 @@
 data/
 backups/
 
-# Release output and tooling of tests that may be added later.
+# Release output and test tooling.
 dist/
 node_modules/
+test-results/
+playwright-report/
 
 # Editor and OS files.
 .DS_Store

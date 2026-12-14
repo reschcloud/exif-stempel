@@ -1,7 +1,16 @@
-# Weekly updates for the GitHub Actions used by the workflows. The app itself has no
-# package manager; the two vendored libraries are updated by hand (see AGENTS.md).
+# Weekly updates for the dev dependencies (Playwright) and the GitHub Actions used by the
+# workflows. The app itself has no package manager; its two vendored libraries are updated
+# by hand (see AGENTS.md).
 version: 2
 updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule: { interval: "weekly", day: "monday" }
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule: { interval: "weekly", day: "monday" }

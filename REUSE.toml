@@ -12,6 +12,7 @@ path = [
   "docs/screenshots/**",
   "**/*.json",
   "**/*.png",
+  "**/*.jpg",
   "**/*.svg",
   "**/*.webp",
   ".github/**",

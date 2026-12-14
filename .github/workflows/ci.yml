@@ -19,6 +19,19 @@ jobs:
       - name: Tests
         run: ./scripts/verify.sh
 
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
   licensing:
     name: REUSE / licensing
     runs-on: ubuntu-latest

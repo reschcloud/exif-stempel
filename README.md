@@ -52,6 +52,8 @@ gespeichert (Schlüssel `exif-stempel-v1`).
 | Stil, Position, Ausrichtung | Leiste, unten, links | Darstellung des Textes |
 | Schriftgröße | `2.5 %` der Bildkante | Größe relativ zum Foto |
 | JPEG-Qualität | `92 %` | Qualität der neu gerechneten JPEG-Datei |
+| Sprache | Browsersprache | Deutsch oder Englisch; „Automatisch“ folgt dem Browser |
+| Design | System | Automatisch (System), Hell oder Dunkel |
 | Nach neuen Versionen suchen | an | tägliche Prüfung auf GitHub; abschaltbar |
 
 ## Betrieb
@@ -89,12 +91,15 @@ Entscheidungen mit Begründung in [docs/adr/](docs/adr/README.md).
 ```sh
 git clone https://github.com/reschcloud/exif-stempel.git
 cd exif-stempel
-python3 -m http.server 8000   # dann http://127.0.0.1:8000 öffnen
-./scripts/verify.sh           # Syntax- und Standard-Prüfungen
+npm ci                              # Playwright für die Browser-Tests
+python3 -m http.server 8000         # dann http://127.0.0.1:8000 öffnen
+./scripts/verify.sh                 # Syntax, Sprachen, externe Ressourcen
+npm test                            # Browser-Tests
 ```
 
-Es gibt keinen Build: `index.html` ist die ausgelieferte Datei. Die Bibliotheken exifr und
-JSZip sind darin eingebettet (siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+Beim ersten Testlauf einmalig `npx playwright install --with-deps chromium`. Es gibt keinen
+Build: `index.html` ist die ausgelieferte Datei. Die Bibliotheken exifr und JSZip sind darin
+eingebettet (siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## Lizenz
 

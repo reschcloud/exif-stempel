@@ -15,21 +15,27 @@ date, optionally GPS) as readable text into the image. It is shipped as one stat
 
 Stack: plain HTML, CSS and JavaScript, no build step, no framework, no server. exifr 7.1.3
 and JSZip 3.10.1 are embedded in `index.html` (MIT, see `THIRD_PARTY_NOTICES.md`).
+Playwright is a development-only dependency for the browser tests.
 
 ## Commands
 
 ```sh
-# setup: nothing to install, only git and a browser; Node is needed for the syntax check
+# setup: no build; Node is needed for the tests and the static checks
 git clone https://github.com/reschcloud/exif-stempel.git
 cd exif-stempel
+npm ci
 
 # verify: run all of these before finishing a change
 ./scripts/verify.sh
+npm test
 reuse lint
 shellcheck -s sh -S warning scripts/*.sh   # when shellcheck is installed
 
 # run locally
 python3 -m http.server 8000   # then open http://127.0.0.1:8000
+
+# first browser-test run only: install Chromium for Playwright
+npx playwright install --with-deps chromium
 
 # release (see "Release")
 ./scripts/release.sh X.Y.Z
@@ -47,9 +53,13 @@ python3 -m http.server 8000   # then open http://127.0.0.1:8000
   and `data-theme`, all CSS inline.
 - Two embedded vendor bundles in their own `<script>` blocks: exifr (reads EXIF from the
   selected file) and JSZip (packs the exports). Keep their license comments.
-- The app script at the end: settings (`localStorage`, key `exif-stempel-v1`), `FIELDS`
-  (which EXIF value becomes which text), `render()` (draws the caption on a canvas),
-  preview/export, lightbox, ZIP download and the update check.
+- The app script at the end: `I18N` (German and English dictionaries), settings
+  (`localStorage`, key `exif-stempel-v1`), `FIELDS` (which EXIF value becomes which text),
+  `render()` (draws the caption on a canvas), preview/export, lightbox, ZIP download and
+  the update check.
+- Language is `exif-stempel.lang` (`auto`/`de`/`en`, auto follows `navigator.language`);
+  theme is `exif-stempel.theme` (`auto`/`light`/`dark`). The head script resolves the
+  theme before the first paint; the app re-applies it and listens for system changes.
 - Data flow: `File` → `exifr.parse` → item with EXIF → preview canvas scaled to 1000 px →
   `render()` on the full-resolution image at export → canvas `toBlob('image/jpeg')` →
   download or ZIP.
@@ -75,19 +85,23 @@ python3 -m http.server 8000   # then open http://127.0.0.1:8000
   further environment-specific APIs.
 - **No git history in the app.** The version is the only trace of a release; notes live in
   `docs/release-notes/`.
-- The UI is currently German only; the standard asks for German and English. See
-  `docs/backlog.md` before changing strings so that the planned dictionaries are not
-  worked around.
+- **Every UI string exists in both languages.** Add it to `I18N.de` and `I18N.en` in the
+  same commit, use `t('key')` in the code, and mark static DOM text with `data-i18n`.
+  `scripts/check-i18n.js` (run by `verify.sh`) fails on keys that exist in only one
+  language or are empty. Field labels are derived from `field.<k>`.
 
 ## Tests
 
+- `npm test` runs the Playwright suite in `tests/app.spec.js` against
+  `python3 -m http.server` on port 8899: EXIF reading and German/English formatting, the
+  canvas preview, single JPEG and ZIP downloads, language/theme persistence, the update
+  hint with dismissal and the off switch, and that no third-party requests happen.
+  The fixture `tests/fixtures/sample.jpg` is generated synthetic example data with EXIF.
 - `./scripts/verify.sh` checks that `index.html` exists, the app script parses
-  (`node --check`), `APP_VERSION` has the release format, and no external resource is
-  referenced.
+  (`node --check`), `APP_VERSION` has the release format, both dictionaries have the same
+  keys, and no external resource is referenced.
 - CI additionally runs `reuse lint`, `shellcheck` on the shell scripts and gitleaks over
   the whole history.
-- There are no automated UI tests yet (backlog): the canvas output, EXIF formatting and the
-  ZIP export are checked by hand in a browser.
 
 ## Release
 

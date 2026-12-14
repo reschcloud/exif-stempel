@@ -1,0 +1,16 @@
+{
+  "name": "exif-stempel",
+  "private": true,
+  "description": "Browser tests for the single-file EXIF-Stempel app",
+  "license": "EUPL-1.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:install": "playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

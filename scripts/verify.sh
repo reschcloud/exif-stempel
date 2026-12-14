@@ -20,8 +20,9 @@ awk '/^<script>$/{on=1;next} on&&/^<\/script>$/{on=0} on' index.html >"$tmp/app.
 [ -s "$tmp/app.js" ] || bad 'no inline app script found'
 if command -v node >/dev/null 2>&1; then
   node --check "$tmp/app.js" || bad 'the app script does not parse'
+  node scripts/check-i18n.js || bad 'the language dictionaries are incomplete'
 else
-  echo 'verify: node not found, skipping the JavaScript syntax check' >&2
+  echo 'verify: node not found, skipping the JavaScript and i18n checks' >&2
 fi
 
 grep -qE "^const APP_VERSION = '[0-9]+\.[0-9]+\.[0-9]+';" index.html ||

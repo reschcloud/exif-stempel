@@ -12,3 +12,7 @@ listed locations and are included in every release artifact.
 
 The version comments at the start of the two vendor `<script>` blocks in `index.html` name
 the bundled versions. When a bundle is updated, update this table in the same commit.
+
+[Playwright](https://playwright.dev/) (`@playwright/test`) is a development-only dependency
+for the browser tests. It is not part of the release artifact; its package and license are
+recorded in `package-lock.json`.
